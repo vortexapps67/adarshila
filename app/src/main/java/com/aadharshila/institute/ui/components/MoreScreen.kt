@@ -63,7 +63,7 @@ fun MoreScreen(
                         modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
                     )
 
-                    MoreMenuItem(title = "Timetable & Classes", subtitle = "Daily schedules and classroom timings", icon = Icons.Default.CalendarMonth) {
+                    MoreMenuItem(title = "Timetable & Classes", subtitle = "Daily schedules and classroom timings", icon = Icons.Default.DateRange) {
                         onNavigate("timetable")
                     }
                     Divider(modifier = Modifier.padding(horizontal = 12.dp))
@@ -73,13 +73,13 @@ fun MoreScreen(
                     }
                     Divider(modifier = Modifier.padding(horizontal = 12.dp))
 
-                    MoreMenuItem(title = "Homework & Assignments", subtitle = "Practice sheets and revision problems", icon = Icons.Default.MenuBook) {
+                    MoreMenuItem(title = "Homework & Assignments", subtitle = "Practice sheets and revision problems", icon = Icons.Default.Book) {
                         onNavigate("homework")
                     }
 
                     if (currentUser.userRole == Role.TEACHER || currentUser.userRole == Role.RECEPTION) {
                         Divider(modifier = Modifier.padding(horizontal = 12.dp))
-                        MoreMenuItem(title = "Batch Attendance Register", subtitle = "Roll call and attendance records", icon = Icons.Default.FactCheck) {
+                        MoreMenuItem(title = "Batch Attendance Register", subtitle = "Roll call and attendance records", icon = Icons.Default.CheckCircle) {
                             onNavigate("attendance_marking")
                         }
                     }
@@ -111,7 +111,7 @@ fun MoreScreen(
                         }
                         Divider(modifier = Modifier.padding(horizontal = 12.dp))
 
-                        MoreMenuItem(title = "Faculty Directory", subtitle = "Teachers and assigned subjects", icon = Icons.Default.Badge) {
+                        MoreMenuItem(title = "Faculty Directory", subtitle = "Teachers and assigned subjects", icon = Icons.Default.AccountBox) {
                             onNavigate("admin_users")
                         }
                     }
@@ -150,7 +150,7 @@ fun MoreScreen(
                     MoreMenuItem(
                         title = "Log Out",
                         subtitle = "Terminate active session on this device",
-                        icon = Icons.Default.Logout,
+                        icon = Icons.Default.ExitToApp,
                         tintColor = MaterialTheme.colorScheme.error,
                         onClick = onLogout
                     )

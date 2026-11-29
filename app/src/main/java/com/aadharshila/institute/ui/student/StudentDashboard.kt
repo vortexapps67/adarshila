@@ -143,9 +143,9 @@ fun StudentDashboard(
                     .padding(horizontal = 16.dp),
                 horizontalArrangement = Arrangement.spacedBy(10.dp)
             ) {
-                ShortcutButton("Timetable", Icons.Default.CalendarMonth, Modifier.weight(1f)) { onNavigate("timetable") }
-                ShortcutButton("Results", Icons.Default.AssignmentTurnedIn, Modifier.weight(1f)) { onNavigate("results") }
-                ShortcutButton("Homework", Icons.Default.MenuBook, Modifier.weight(1f)) { onNavigate("homework") }
+                ShortcutButton("Timetable", Icons.Default.DateRange, Modifier.weight(1f)) { onNavigate("timetable") }
+                ShortcutButton("Results", Icons.Default.Assessment, Modifier.weight(1f)) { onNavigate("results") }
+                ShortcutButton("Homework", Icons.Default.Book, Modifier.weight(1f)) { onNavigate("homework") }
                 ShortcutButton("Profile", Icons.Default.AccountCircle, Modifier.weight(1f)) { onNavigate("profile") }
             }
         }
@@ -294,7 +294,7 @@ fun StudentDashboard(
                             .background(AadharshilaNavy.copy(alpha = 0.08f)),
                         contentAlignment = Alignment.Center
                     ) {
-                        Icon(Icons.Default.MenuBook, contentDescription = null, tint = AadharshilaNavy)
+                        Icon(Icons.Default.Book, contentDescription = null, tint = AadharshilaNavy)
                     }
                     Spacer(modifier = Modifier.width(12.dp))
                     Column(modifier = Modifier.weight(1f)) {

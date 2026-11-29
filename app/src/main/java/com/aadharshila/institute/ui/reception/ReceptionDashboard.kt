@@ -99,7 +99,7 @@ fun ReceptionDashboard(
                     OperationCard(
                         title = "Faculty Roster",
                         desc = "Teachers, assigned subjects & classes",
-                        icon = Icons.Default.Badge,
+                        icon = Icons.Default.AccountBox,
                         modifier = Modifier.weight(1f)
                     ) { onNavigate("user_directory") }
                 }
@@ -118,7 +118,7 @@ fun ReceptionDashboard(
                     OperationCard(
                         title = "Attendance Log",
                         desc = "Daily institute attendance overview",
-                        icon = Icons.Default.FactCheck,
+                        icon = Icons.Default.CheckCircle,
                         modifier = Modifier.weight(1f)
                     ) { onNavigate("attendance") }
                 }
@@ -130,7 +130,7 @@ fun ReceptionDashboard(
                     OperationCard(
                         title = "Publish Notice",
                         desc = "Broadcast announcements to institute",
-                        icon = Icons.Default.Campaign,
+                        icon = Icons.Default.Notifications,
                         modifier = Modifier.weight(1f)
                     ) { onNavigate("announcements") }
 

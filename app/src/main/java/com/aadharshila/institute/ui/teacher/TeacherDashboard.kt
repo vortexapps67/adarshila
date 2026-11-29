@@ -96,7 +96,7 @@ fun TeacherDashboard(
                         shape = RoundedCornerShape(10.dp),
                         colors = ButtonDefaults.buttonColors(containerColor = AadharshilaOrange)
                     ) {
-                        Icon(Icons.Default.FactCheck, contentDescription = null)
+                        Icon(Icons.Default.CheckCircle, contentDescription = null)
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
                             text = "Take Today's Attendance",
@@ -156,10 +156,10 @@ fun TeacherDashboard(
                     .padding(horizontal = 16.dp),
                 horizontalArrangement = Arrangement.spacedBy(10.dp)
             ) {
-                TeacherActionItem("Create Test", Icons.Default.Addchart, Modifier.weight(1f)) { onNavigate("test_management") }
-                TeacherActionItem("Post Homework", Icons.Default.EditNote, Modifier.weight(1f)) { onNavigate("homework") }
-                TeacherActionItem("Announcement", Icons.Default.Campaign, Modifier.weight(1f)) { onNavigate("announcements") }
-                TeacherActionItem("Schedule", Icons.Default.Schedule, Modifier.weight(1f)) { onNavigate("timetable") }
+                TeacherActionItem("Create Test", Icons.Default.Assessment, Modifier.weight(1f)) { onNavigate("test_management") }
+                TeacherActionItem("Post Homework", Icons.Default.Edit, Modifier.weight(1f)) { onNavigate("homework") }
+                TeacherActionItem("Announcement", Icons.Default.Notifications, Modifier.weight(1f)) { onNavigate("announcements") }
+                TeacherActionItem("Schedule", Icons.Default.DateRange, Modifier.weight(1f)) { onNavigate("timetable") }
             }
         }
 

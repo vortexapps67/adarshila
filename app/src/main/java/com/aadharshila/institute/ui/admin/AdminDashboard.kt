@@ -165,9 +165,9 @@ fun AdminDashboard(
                         ) {
                             Icon(
                                 imageVector = when (u.userRole) {
-                                    com.aadharshila.institute.data.model.Role.ADMIN -> Icons.Default.Shield
+                                    com.aadharshila.institute.data.model.Role.ADMIN -> Icons.Default.Security
                                     com.aadharshila.institute.data.model.Role.TEACHER -> Icons.Default.School
-                                    com.aadharshila.institute.data.model.Role.RECEPTION -> Icons.Default.Desk
+                                    com.aadharshila.institute.data.model.Role.RECEPTION -> Icons.Default.AccountBox
                                     else -> Icons.Default.Person
                                 },
                                 contentDescription = null,

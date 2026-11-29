@@ -129,13 +129,34 @@ jobs:
           KEY_ALIAS: "aadharshila"
           KEY_PASSWORD: "android"
         run: |
-          ./gradlew assembleRelease --stacktrace
+          set -o pipefail
+          ./gradlew assembleRelease --stacktrace --no-daemon 2>&1 | tee gradle_build.log || {
+            BUILD_STATUS=$?
+            echo "## ❌ Gradle Release Build Failed (Exit Code: $BUILD_STATUS)" >> $GITHUB_STEP_SUMMARY
+            echo '```text' >> $GITHUB_STEP_SUMMARY
+            grep -in -C 5 -E "(error:|e: |FAILURE:|Caused by:|What went wrong|BUILD FAILED)" gradle_build.log | head -n 150 >> $GITHUB_STEP_SUMMARY || true
+            tail -n 80 gradle_build.log >> $GITHUB_STEP_SUMMARY
+            echo '```' >> $GITHUB_STEP_SUMMARY
+            exit $BUILD_STATUS
+          }
           mkdir -p dist
           find app/build/outputs/apk/ -name "*release*.apk" -exec cp {} dist/aadharshila-universal-foss-release.apk \;
           if [ ! -f dist/aadharshila-universal-foss-release.apk ]; then
             find app/build/outputs/apk/ -name "*.apk" -exec cp {} dist/aadharshila-universal-foss-release.apk \;
           fi
-          ls -la dist/
+          echo "## ✅ Build Succeeded!" >> $GITHUB_STEP_SUMMARY
+          echo "```text" >> $GITHUB_STEP_SUMMARY
+          ls -la dist/ >> $GITHUB_STEP_SUMMARY
+          echo "```" >> $GITHUB_STEP_SUMMARY
+
+      - name: Upload Build Log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gradle-build-log
+          path: gradle_build.log
+          if-no-files-found: ignore
+          retention-days: 7
 
       - name: Upload Universal FOSS Release APK Artifact
         uses: actions/upload-artifact@v4

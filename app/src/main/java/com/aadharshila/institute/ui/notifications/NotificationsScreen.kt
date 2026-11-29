@@ -86,10 +86,10 @@ fun NotificationsScreen(
                     ) {
                         val icon = when (notif.notifCategory) {
                             NotificationCategory.RESULTS -> Icons.Default.Assessment
-                            NotificationCategory.ATTENDANCE -> Icons.Default.FactCheck
-                            NotificationCategory.HOMEWORK -> Icons.Default.MenuBook
-                            NotificationCategory.TIMETABLE -> Icons.Default.Schedule
-                            NotificationCategory.ANNOUNCEMENT -> Icons.Default.Campaign
+                            NotificationCategory.ATTENDANCE -> Icons.Default.CheckCircle
+                            NotificationCategory.HOMEWORK -> Icons.Default.Book
+                            NotificationCategory.TIMETABLE -> Icons.Default.DateRange
+                            NotificationCategory.ANNOUNCEMENT -> Icons.Default.Notifications
                             else -> Icons.Default.Notifications
                         }
 
