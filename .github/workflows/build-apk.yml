@@ -33,8 +33,14 @@ jobs:
           java-version: '17'
           cache: 'gradle'
 
-      - name: Make Gradlew Executable
-        run: chmod +x gradlew
+      - name: Make Gradlew Executable and Ensure Wrapper
+        run: |
+          chmod +x gradlew
+          if [ ! -f gradle/wrapper/gradle-wrapper.jar ]; then
+            echo "Downloading gradle-wrapper.jar..."
+            mkdir -p gradle/wrapper
+            curl -sLo gradle/wrapper/gradle-wrapper.jar https://raw.githubusercontent.com/gradle/gradle/v8.7.0/gradle/wrapper/gradle-wrapper.jar
+          fi
 
       - name: Generate .env from Secrets and Variables
         run: |
@@ -123,9 +129,12 @@ jobs:
           KEY_PASSWORD: "android"
         run: |
           ./gradlew assembleRelease --stacktrace
-          # Locate and copy release APK to standardized universal name
           mkdir -p dist
-          find app/build/outputs/apk/release/ -name "*.apk" -exec cp {} dist/aadharshila-universal-foss-release.apk \;
+          find app/build/outputs/apk/ -name "*release*.apk" -exec cp {} dist/aadharshila-universal-foss-release.apk \;
+          if [ ! -f dist/aadharshila-universal-foss-release.apk ]; then
+            find app/build/outputs/apk/ -name "*.apk" -exec cp {} dist/aadharshila-universal-foss-release.apk \;
+          fi
+          ls -la dist/
 
       - name: Upload Universal FOSS Release APK Artifact
         uses: actions/upload-artifact@v4
