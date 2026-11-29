@@ -48,6 +48,10 @@ fun AttendanceMarkingScreen(
     var isSubmitted by remember { mutableStateOf(existingRecord?.status == "SUBMITTED") }
     var showConfirmDialog by remember { mutableStateOf(false) }
 
+    val presentCount = attendanceMap.values.count { it == AttendanceStatus.PRESENT }
+    val absentCount = attendanceMap.values.count { it == AttendanceStatus.ABSENT }
+    val lateCount = attendanceMap.values.count { it == AttendanceStatus.LATE }
+
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -102,10 +106,6 @@ fun AttendanceMarkingScreen(
         }
 
         // Summary Statistics Bar
-        val presentCount = attendanceMap.values.count { it == AttendanceStatus.PRESENT }
-        val absentCount = attendanceMap.values.count { it == AttendanceStatus.ABSENT }
-        val lateCount = attendanceMap.values.count { it == AttendanceStatus.LATE }
-
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -122,7 +122,7 @@ fun AttendanceMarkingScreen(
             modifier = Modifier
                 .weight(1f)
                 .fillMaxWidth(),
-            contentPadding = PaddingValues(horizontal = 16.dp, bottom = 16.dp),
+            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 16.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             val filteredStudents = studentsInClass.filter { it.classId == selectedClass || selectedClass == "12th" }
