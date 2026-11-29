@@ -15,3 +15,5 @@
 local.properties
 .env
 app/google-services.json
+*.jks
+*.keystore

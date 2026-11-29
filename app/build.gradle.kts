@@ -47,9 +47,35 @@ android {
         buildConfigField("int", "SESSION_MAX_DAYS", getEnv("SESSION_MAX_DAYS", "15"))
     }
 
+    splits {
+        abi {
+            isEnable = false
+        }
+        density {
+            isEnable = false
+        }
+    }
+
+    signingConfigs {
+        create("release") {
+            val keystoreFile = rootProject.file("release.jks")
+            if (keystoreFile.exists()) {
+                storeFile = keystoreFile
+                storePassword = getEnv("KEYSTORE_PASSWORD", "android")
+                keyAlias = getEnv("KEY_ALIAS", "aadharshila")
+                keyPassword = getEnv("KEY_PASSWORD", "android")
+            } else {
+                // Fallback to debug signature if custom keystore not present
+                // Ensuring release APK is always signed and installable
+                initWith(getByName("debug"))
+            }
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = false
+            signingConfig = signingConfigs.getByName("release")
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"

@@ -149,6 +149,12 @@ e:\asdwadswa
 
 2. **Via Command Line:**
    ```bash
-   ./gradlew assembleDebug
+   # Build Universal FOSS Release APK (all architectures, signed)
+   ./gradlew assembleRelease
    ```
-   The APK will be generated at `app/build/outputs/apk/debug/app-debug.apk`.
+   The universal release APK will be generated at `app/build/outputs/apk/release/app-release.apk`.
+
+3. **Via GitHub Actions CI/CD:**
+   * Go to the **Actions** tab on your GitHub repository.
+   * Run the **Build Universal FOSS Release APK** workflow (or push a tag like `v1.0.0`).
+   * Download the signed, installable `aadharshila-universal-foss-release.apk` artifact directly from the workflow run or GitHub Releases!
