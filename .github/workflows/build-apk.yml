@@ -35,6 +35,7 @@ jobs:
 
       - name: Make Gradlew Executable and Ensure Wrapper
         run: |
+          sed -i 's/\r$//' gradlew
           chmod +x gradlew
           if [ ! -f gradle/wrapper/gradle-wrapper.jar ]; then
             echo "Downloading gradle-wrapper.jar..."
