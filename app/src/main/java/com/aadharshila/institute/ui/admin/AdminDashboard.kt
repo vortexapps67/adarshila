@@ -14,6 +14,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -36,131 +37,68 @@ fun AdminDashboard(
     var selectedSection by remember { mutableStateOf("OVERVIEW") }
 
     LazyColumn(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background),
+        modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background),
         contentPadding = PaddingValues(bottom = 24.dp)
     ) {
-        // 1. Admin Header & Security Status
         item {
             Card(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(16.dp),
-                shape = RoundedCornerShape(16.dp),
-                colors = CardDefaults.cardColors(containerColor = AadharshilaDarkNavy)
+                modifier = Modifier.fillMaxWidth().padding(16.dp),
+                shape = RoundedCornerShape(24.dp),
+                elevation = CardDefaults.cardElevation(defaultElevation = 8.dp)
             ) {
-                Column(modifier = Modifier.padding(20.dp)) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Column {
-                            Text(
-                                text = "Admin Control Suite",
-                                style = MaterialTheme.typography.labelSmall.copy(color = AadharshilaOrange, letterSpacing = 1.sp)
-                            )
-                            Text(
-                                text = admin.name,
-                                style = MaterialTheme.typography.titleLarge.copy(
-                                    fontWeight = FontWeight.Bold,
-                                    color = NeutralWhite
-                                )
-                            )
+                Box(modifier = Modifier.background(Brush.linearGradient(listOf(AadharshilaDarkNavy, AadharshilaNavy))).padding(20.dp)) {
+                    Column {
+                        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                            Column {
+                                Text(text = "Admin Control Suite", style = MaterialTheme.typography.labelSmall.copy(color = AadharshilaOrange, letterSpacing = 1.sp))
+                                Text(text = admin.name, style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.ExtraBold, color = NeutralWhite, fontSize = 22.sp))
+                            }
+                            Surface(shape = RoundedCornerShape(8.dp), color = AadharshilaOrange) {
+                                Text(text = "ROOT ADMIN", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold, color = NeutralWhite), modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp))
+                            }
                         }
-
-                        Surface(
-                            shape = RoundedCornerShape(6.dp),
-                            color = AadharshilaOrange
+                        Spacer(modifier = Modifier.height(16.dp))
+                        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            StatTile(label = "Total Users", value = "${usersList.size}", modifier = Modifier.weight(1f))
+                            StatTile(label = "Audit Logs", value = "${auditTrail.size}", modifier = Modifier.weight(1f))
+                            StatTile(label = "Security", value = "Active", modifier = Modifier.weight(1f))
+                        }
+                        Spacer(modifier = Modifier.height(14.dp))
+                        OutlinedButton(
+                            onClick = onRevokeSessionsClick,
+                            colors = ButtonDefaults.outlinedButtonColors(contentColor = NeutralWhite),
+                            modifier = Modifier.fillMaxWidth(),
+                            shape = RoundedCornerShape(12.dp),
+                            border = androidx.compose.foundation.BorderStroke(1.dp, NeutralWhite.copy(alpha = 0.4f))
                         ) {
-                            Text(
-                                text = "ROOT ADMIN",
-                                style = MaterialTheme.typography.labelSmall.copy(
-                                    fontWeight = FontWeight.Bold,
-                                    color = NeutralWhite
-                                ),
-                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
-                            )
+                            Icon(Icons.Default.Security, contentDescription = null, tint = AadharshilaLightOrange)
+                            Spacer(modifier = Modifier.width(8.dp))
+                            Text("Security: Revoke All Active Sessions")
                         }
-                    }
-
-                    Spacer(modifier = Modifier.height(16.dp))
-
-                    // Admin Quick Counters
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
-                        AdminStatPill("Total Users", "${usersList.size}", Modifier.weight(1f))
-                        AdminStatPill("Audit Logs", "${auditTrail.size}", Modifier.weight(1f))
-                        AdminStatPill("Security Policy", "Active", Modifier.weight(1f))
-                    }
-
-                    Spacer(modifier = Modifier.height(14.dp))
-
-                    // Revoke Sessions & Security Control per PRD Section 6.1
-                    OutlinedButton(
-                        onClick = onRevokeSessionsClick,
-                        colors = ButtonDefaults.outlinedButtonColors(contentColor = NeutralWhite),
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
-                        Icon(Icons.Default.Security, contentDescription = null, tint = AadharshilaLightOrange)
-                        Spacer(modifier = Modifier.width(8.dp))
-                        Text("Security: Revoke All Active Sessions")
                     }
                 }
             }
         }
 
-        // 2. Admin Sub-navigation Tabs
         item {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 8.dp),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                FilterChip(
-                    selected = selectedSection == "OVERVIEW",
-                    onClick = { selectedSection = "OVERVIEW" },
-                    label = { Text("Overview & Accounts") }
-                )
-                FilterChip(
-                    selected = selectedSection == "AUDIT",
-                    onClick = { selectedSection = "AUDIT" },
-                    label = { Text("Audit Trail") }
-                )
+            Row(modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                FilterChip(selected = selectedSection == "OVERVIEW", onClick = { selectedSection = "OVERVIEW" }, label = { Text("Overview & Accounts") })
+                FilterChip(selected = selectedSection == "AUDIT", onClick = { selectedSection = "AUDIT" }, label = { Text("Audit Trail") })
             }
         }
 
         if (selectedSection == "OVERVIEW") {
-            // User Accounts Section per PRD Section 6.1
-            item {
-                SectionHeader(
-                    title = "User Accounts Management",
-                    actionLabel = "+ Create User",
-                    onAction = onCreateUserClick
-                )
-            }
-
+            item { SectionHeader(title = "User Accounts Management", actionLabel = "+ Create User", onAction = onCreateUserClick) }
             items(usersList) { u ->
                 Card(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 16.dp, vertical = 4.dp),
-                    shape = RoundedCornerShape(12.dp),
-                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp),
+                    shape = RoundedCornerShape(16.dp),
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                    elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
                 ) {
-                    Row(
-                        modifier = Modifier.padding(14.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
+                    Row(modifier = Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
                         Box(
-                            modifier = Modifier
-                                .size(40.dp)
-                                .clip(CircleShape)
-                                .background(AadharshilaNavy.copy(alpha = 0.1f)),
+                            modifier = Modifier.size(44.dp).clip(CircleShape).background(AadharshilaNavy.copy(alpha = 0.1f)),
                             contentAlignment = Alignment.Center
                         ) {
                             Icon(
@@ -174,34 +112,16 @@ fun AdminDashboard(
                                 tint = AadharshilaNavy
                             )
                         }
-
                         Spacer(modifier = Modifier.width(12.dp))
-
                         Column(modifier = Modifier.weight(1f)) {
                             Row(verticalAlignment = Alignment.CenterVertically) {
-                                Text(
-                                    text = u.id,
-                                    style = MaterialTheme.typography.labelSmall.copy(
-                                        color = AadharshilaOrange,
-                                        fontWeight = FontWeight.Bold
-                                    )
-                                )
+                                Text(text = u.id, style = MaterialTheme.typography.labelSmall.copy(color = AadharshilaOrange, fontWeight = FontWeight.Bold))
                                 Spacer(modifier = Modifier.width(8.dp))
                                 StatusBadge(status = if (u.isActive) "ACTIVE" else "DEACTIVATED")
                             }
-                            Text(
-                                text = u.name,
-                                style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold)
-                            )
-                            Text(
-                                text = "Role: ${u.role} • ${u.email ?: "no email"}",
-                                style = MaterialTheme.typography.bodySmall.copy(
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    fontSize = 11.sp
-                                )
-                            )
+                            Text(text = u.name, style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold))
+                            Text(text = "Role: ${u.role} • ${u.email ?: "no email"}", style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 11.sp))
                         }
-
                         IconButton(onClick = { onToggleUserStatus(u) }) {
                             Icon(
                                 imageVector = if (u.isActive) Icons.Default.Block else Icons.Default.CheckCircle,
@@ -213,42 +133,22 @@ fun AdminDashboard(
                 }
             }
         } else {
-            // Live Audit Trail Section per PRD Section 6.3
-            item {
-                SectionHeader(title = "System Audit Trail (Immutable Log)")
-            }
-
+            item { SectionHeader(title = "System Audit Trail (Immutable Log)") }
             items(auditTrail) { event ->
                 Card(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 16.dp, vertical = 4.dp),
-                    shape = RoundedCornerShape(12.dp),
-                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp),
+                    shape = RoundedCornerShape(16.dp),
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                    elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
                 ) {
                     Column(modifier = Modifier.padding(14.dp)) {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween
-                        ) {
+                        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                             StatusBadge(status = event.action)
-                            Text(
-                                text = event.timestamp.take(19).replace("T", " "),
-                                style = MaterialTheme.typography.labelSmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant)
-                            )
+                            Text(text = event.timestamp.take(19).replace("T", " "), style = MaterialTheme.typography.labelSmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant))
                         }
                         Spacer(modifier = Modifier.height(4.dp))
-                        Text(
-                            text = event.details,
-                            style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium)
-                        )
-                        Text(
-                            text = "Actor: ${event.actorName} (${event.actorId}) • Target: ${event.affectedRecord}",
-                            style = MaterialTheme.typography.bodySmall.copy(
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                fontSize = 11.sp
-                            )
-                        )
+                        Text(text = event.details, style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium))
+                        Text(text = "Actor: ${event.actorName} (${event.actorId}) • Target: ${event.affectedRecord}", style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 11.sp))
                     }
                 }
             }
@@ -257,27 +157,14 @@ fun AdminDashboard(
 }
 
 @Composable
-private fun AdminStatPill(label: String, value: String, modifier: Modifier = Modifier) {
+private fun StatTile(label: String, value: String, modifier: Modifier = Modifier) {
     Surface(
-        modifier = modifier.clip(RoundedCornerShape(8.dp)),
-        color = NeutralWhite.copy(alpha = 0.08f)
+        modifier = modifier.clip(RoundedCornerShape(12.dp)),
+        color = NeutralWhite.copy(alpha = 0.10f)
     ) {
-        Column(
-            modifier = Modifier.padding(8.dp),
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            Text(
-                text = value,
-                style = MaterialTheme.typography.titleSmall.copy(
-                    fontWeight = FontWeight.Bold,
-                    color = AadharshilaLightOrange
-                )
-            )
-            Text(
-                text = label,
-                style = MaterialTheme.typography.labelSmall.copy(color = NeutralGrey300, fontSize = 9.sp),
-                maxLines = 1
-            )
+        Column(modifier = Modifier.padding(10.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+            Text(text = value, style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.ExtraBold, color = AadharshilaLightOrange), maxLines = 1)
+            Text(text = label, style = MaterialTheme.typography.labelSmall.copy(color = NeutralGrey300, fontSize = 9.sp), maxLines = 1)
         }
     }
 }
